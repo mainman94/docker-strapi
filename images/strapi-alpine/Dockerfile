@@ -59,7 +59,11 @@ EXPOSE 1337
 
 # uid/gid pinned to what `adduser -S` has always assigned here, so existing
 # volumes stay writable and bind mounts can be prepared for a known owner.
-RUN addgroup -S -g 101 appuser && adduser -S -u 100 -G appuser appuser && \
+# busybox 1.37.0-r32 ships a klogd account on exactly 100:101; it owns no
+# files and nothing runs klogd here, so it goes rather than the pinned ids.
+RUN if getent passwd klogd >/dev/null; then deluser klogd; fi && \
+    if getent group klogd >/dev/null; then delgroup klogd; fi && \
+    addgroup -S -g 101 appuser && adduser -S -u 100 -G appuser appuser && \
     mkdir -p /srv/app && chown appuser:appuser -R /srv/app
 
 WORKDIR /srv/app
