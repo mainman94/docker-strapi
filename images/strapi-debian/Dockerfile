@@ -42,7 +42,7 @@ RUN apt-get update && \
 # day. Renovate bumps both lines (see renovate.json).
 # renovate: datasource=npm depName=npm
 ARG NPM_VERSION=12.2.3
-ARG NPM_PATCHES="undici@6.29.1 tar@7.5.24 ip-address@10.7.7 brace-expansion@5.1.2 postcss-selector-parser@7.2.1 glob@14.0.7 minimatch@11.0.10 path-scurry@3.0.3 @isaacs/nonrecursive-glob-match@1.1.0"
+ARG NPM_PATCHES="undici@6.29.2 tar@7.5.24 ip-address@10.7.7 brace-expansion@5.1.2 postcss-selector-parser@7.2.1 glob@14.0.7 minimatch@11.0.10 path-scurry@3.0.3 @isaacs/nonrecursive-glob-match@1.1.0"
 RUN npm install -g "npm@${NPM_VERSION}" && \
     NPM_DIR="$(npm root -g)/npm/node_modules" && \
     TMP="$(mktemp -d)" && \
