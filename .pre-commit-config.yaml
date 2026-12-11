@@ -38,7 +38,7 @@ repos:
   # wheel, so the hook needs no Docker daemon. Same config and threshold as
   # the lint job in .github/workflows/ci.yml.
   - repo: https://github.com/AleksaC/hadolint-py
-    rev: v2.15.1
+    rev: v2.16.1
     hooks:
       - id: hadolint
         args: [--config, .hadolint.yaml, --failure-threshold, warning]
